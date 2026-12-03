@@ -14,7 +14,10 @@ const toNumber = (value: string | undefined, fallback: number): number => {
 export const env = {
   nodeEnv: process.env.NODE_ENV ?? "development",
   port: toNumber(process.env.PORT, 8787),
-  clientOrigin: process.env.CLIENT_ORIGIN ?? "http://localhost:5173",
+  corsOrigins: (process.env.CORS_ORIGINS ?? process.env.CLIENT_ORIGIN ?? "http://localhost:5173")
+    .split(",")
+    .map((origin) => origin.trim())
+    .filter(Boolean),
   ytDlpPath: process.env.YT_DLP_PATH ?? "yt-dlp",
   ffmpegPath: process.env.FFMPEG_PATH ?? "ffmpeg",
   ffprobePath: process.env.FFPROBE_PATH ?? "ffprobe",

@@ -1,7 +1,11 @@
 import { ClipCreateRequest, HealthResponse, JobStatusResponse, VideoInfoResponse } from "@clipforge/shared";
 
+const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/+$/, "") ?? "";
+
+export const apiUrl = (path: string): string => `${apiBaseUrl}${path.startsWith("/") ? path : `/${path}`}`;
+
 const request = async <T>(url: string, init?: RequestInit): Promise<T> => {
-  const res = await fetch(url, {
+  const res = await fetch(apiUrl(url), {
     ...init,
     headers: {
       "Content-Type": "application/json",

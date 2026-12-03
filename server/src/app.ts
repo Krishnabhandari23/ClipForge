@@ -18,7 +18,13 @@ app.use(
 );
 app.use(
   cors({
-    origin: env.clientOrigin,
+    origin: (origin, callback) => {
+      if (!origin || env.corsOrigins.includes(origin)) {
+        callback(null, true);
+        return;
+      }
+      callback(new Error("Origin is not allowed by CORS."));
+    },
     methods: ["GET", "POST", "DELETE"]
   })
 );

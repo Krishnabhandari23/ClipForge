@@ -1,6 +1,6 @@
 import { AlertTriangle, Download } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { api } from "./lib/api";
+import { api, apiUrl } from "./lib/api";
 import { clamp } from "./lib/utils";
 import { useAppStore } from "./stores/app-store";
 import { Header } from "./components/header";
@@ -83,7 +83,7 @@ export const App = () => {
 
   const startSse = (jobId: string) => {
     sseRef.current?.close();
-    const stream = new EventSource(`/api/clip/events/${jobId}`);
+    const stream = new EventSource(apiUrl(`/api/clip/events/${encodeURIComponent(jobId)}`));
     sseRef.current = stream;
     stream.onmessage = (event) => {
       const next = JSON.parse(event.data);
@@ -121,7 +121,7 @@ export const App = () => {
 
   const downloadClip = (jobId: string) => {
     const anchor = document.createElement("a");
-    anchor.href = `/api/clip/download/${encodeURIComponent(jobId)}`;
+    anchor.href = apiUrl(`/api/clip/download/${encodeURIComponent(jobId)}`);
     anchor.style.display = "none";
     document.body.appendChild(anchor);
     anchor.click();

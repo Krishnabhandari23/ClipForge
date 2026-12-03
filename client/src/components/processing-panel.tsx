@@ -1,5 +1,6 @@
 import { JobStatusResponse } from "@clipforge/shared";
 import { Loader2 } from "lucide-react";
+import { apiUrl } from "../lib/api";
 import { Button } from "./ui/button";
 import { Card } from "./ui/card";
 import { Progress } from "./ui/progress";
@@ -36,7 +37,7 @@ export const ProcessingPanel = ({ job, onCancel, onRetry }: Props) => {
         ) : null}
         {job.status === "completed" ? (
           <Button asChild size="sm">
-            <a href={`/api/clip/download/${encodeURIComponent(job.jobId)}`} download={job.outputFileName ?? `clipforge_${job.jobId}.mp4`}>
+            <a href={apiUrl(`/api/clip/download/${encodeURIComponent(job.jobId)}`)} download={job.outputFileName ?? `clipforge_${job.jobId}.mp4`}>
               Download Clip
             </a>
           </Button>

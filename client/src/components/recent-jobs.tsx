@@ -1,6 +1,7 @@
 import { JobStatusResponse } from "@clipforge/shared";
 import { Card } from "./ui/card";
 import { formatClock } from "../lib/utils";
+import { apiUrl } from "../lib/api";
 
 interface Props {
   jobs: JobStatusResponse[];
@@ -25,7 +26,7 @@ export const RecentJobs = ({ jobs }: Props) => {
                 : "range unavailable"}
             </p>
             {job.status === "completed" ? (
-              <a className="mt-1 inline-block text-xs text-accent hover:underline" href={`/api/clip/download/${job.jobId}`}>
+              <a className="mt-1 inline-block text-xs text-accent hover:underline" href={apiUrl(`/api/clip/download/${encodeURIComponent(job.jobId)}`)}>
                 Download
               </a>
             ) : null}
